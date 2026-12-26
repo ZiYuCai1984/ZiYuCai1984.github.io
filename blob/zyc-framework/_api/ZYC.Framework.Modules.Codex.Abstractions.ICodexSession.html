@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface ICodexSession </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface ICodexSession ">
+      
+      <meta name="description" content="The shared codex app-server session. Connects on first use and reconnects on the next call after a disconnect.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ZiYuCai1984/ZYC.Framework/new/master/apiSpec/new?filename=ZYC_Framework_Modules_Codex_Abstractions_ICodexSession.md&amp;value=---%0Auid%3A%20ZYC.Framework.Modules.Codex.Abstractions.ICodexSession%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession">
+
+
+
+  <h1 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession" class="text-break">
+    <span dir="auto">Interface ICodexSession</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">ZYC</span>.<span class="xref">Framework</span>.<span class="xref">Modules</span>.<span class="xref">Codex</span>.<a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.html">Abstractions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ZYC.Framework.Modules.Codex.Abstractions.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>The shared codex app-server session. Connects on first use and reconnects on the next call after a disconnect.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface ICodexSession</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_CancelLoginAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.CancelLoginAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_CancelLoginAsync_System_String_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.CancelLoginAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">CancelLoginAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cancels a pending login.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task CancelLoginAsync(string loginId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>loginId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The login id returned by <a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.html#ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_StartLoginAsync_System_Threading_CancellationToken_">StartLoginAsync(CancellationToken)</a>.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_FindThread_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.FindThread*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_FindThread_System_String_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.FindThread(System.String)">
+    <span dir="auto">FindThread(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a thread in the latest result of <a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.html#ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ListThreadsAsync_System_Threading_CancellationToken_">ListThreadsAsync(CancellationToken)</a> without querying the server.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">CodexThreadSummary? FindThread(string threadId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The thread to find.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ZYC.Framework.Modules.Codex.Threads.Abstractions.CodexThreadSummary.html">CodexThreadSummary</a></dt>
+    <dd><p>The thread summary, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the thread has not been listed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_InterruptAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.InterruptAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_InterruptAsync_System_String_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.InterruptAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">InterruptAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Interrupts the thread's turn in progress; does nothing when there is none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task InterruptAsync(string threadId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The thread whose turn to interrupt.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ListModelsAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ListModelsAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ListModelsAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ListModelsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ListModelsAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lists the visible models across all pages. The result depends on the connection's account and provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Model[]&gt; ListModelsAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Model</span>[]&gt;</dt>
+    <dd><p>The models the server offers.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ListThreadsAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ListThreadsAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ListThreadsAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ListThreadsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ListThreadsAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lists the threads that are not archived, across all pages. When there is more than one page, the first page is
+returned immediately and the complete list follows.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IAsyncEnumerable&lt;CodexThreadSummary[]&gt; ListThreadsAsync(CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;<a class="xref" href="ZYC.Framework.Modules.Codex.Threads.Abstractions.CodexThreadSummary.html">CodexThreadSummary</a>[]&gt;</dt>
+    <dd><p>Snapshots of the thread list; each one replaces the previous one.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_LogoutAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.LogoutAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_LogoutAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.LogoutAsync(System.Threading.CancellationToken)">
+    <span dir="auto">LogoutAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Signs out of the current account.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task LogoutAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ObserveApprovals_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ObserveApprovals*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ObserveApprovals" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ObserveApprovals">
+    <span dir="auto">ObserveApprovals()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Observes the approval requests of all threads, starting with the ones still waiting for an answer. Requests are
+pushed off the UI thread and the subscription spans reconnects. Requests are declined while nothing subscribes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IObservable&lt;CodexApprovalRequest&gt; ObserveApprovals()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.CodexApprovalRequest.html">CodexApprovalRequest</a>&gt;</dt>
+    <dd><p>The approval requests; <a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.CodexApprovalRequest.html#ZYC_Framework_Modules_Codex_Abstractions_CodexApprovalRequest_Decision">Decision</a> completes when one is settled.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ObserveThread_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ObserveThread*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ObserveThread_System_String_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ObserveThread(System.String)">
+    <span dir="auto">ObserveThread(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Observes the server notifications of one thread. Notifications are pushed off the UI thread and the
+subscription spans reconnects.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IObservable&lt;CodexNotification&gt; ObserveThread(string threadId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The thread to observe.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.CodexNotification.html">CodexNotification</a>&gt;</dt>
+    <dd><p>The notifications whose <code>params.threadId</code> is <code class="paramref">threadId</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadAccountAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadAccountAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadAccountAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadAccountAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ReadAccountAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the current account.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Account?&gt; ReadAccountAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Account</span>&gt;</dt>
+    <dd><p>The current account, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when signed out.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadRateLimitsAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadRateLimitsAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadRateLimitsAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadRateLimitsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ReadRateLimitsAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the current ChatGPT account's rate limits across all available quota windows.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;GetAccountRateLimitsResponse&gt; ReadRateLimitsAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">GetAccountRateLimitsResponse</span>&gt;</dt>
+    <dd><p>The account's rate limits, including per-limit snapshots when available.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadThreadAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadThreadAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ReadThreadAsync_System_String_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ReadThreadAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ReadThreadAsync(string, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a thread with all its turns without loading it; call <a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.html#ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ResumeThreadAsync_System_String_System_Boolean_System_Threading_CancellationToken_">ResumeThreadAsync(string, bool, CancellationToken)</a> before sending.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;ThreadReadResponse&gt; ReadThreadAsync(string threadId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The thread to read.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">ThreadReadResponse</span>&gt;</dt>
+    <dd><p>The thread, including its turns and their items.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ResumeThreadAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ResumeThreadAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ResumeThreadAsync_System_String_System_Boolean_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.ResumeThreadAsync(System.String,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">ResumeThreadAsync(string, bool, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a saved thread into the current connection so it accepts turns; also valid when already loaded.
+Threads must be resumed again after a disconnect.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;ThreadResumeResponse&gt; ResumeThreadAsync(string threadId, bool excludeTurns = true, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The thread to resume.</p>
+</dd>
+    <dt><code>excludeTurns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Leaves the turns out of the response, for views that already show them.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">ThreadResumeResponse</span>&gt;</dt>
+    <dd><p>The resumed thread.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_SendAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.SendAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_SendAsync_System_String_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.SendAsync(System.String,System.String,System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">SendAsync(string, string, string?, string?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a turn. Returning only means the server accepted it; content arrives through
+<a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.html#ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_ObserveThread_System_String_">ObserveThread(string)</a>, and the first notifications can arrive before this returns.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;TurnStartResponse&gt; SendAsync(string threadId, string text, string? model = null, string? effort = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>threadId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A thread started or resumed on the current connection.</p>
+</dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The user message.</p>
+</dd>
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The model for this and later turns, or null to keep the thread's model.</p>
+</dd>
+    <dt><code>effort</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The reasoning effort for this and later turns, or null to keep the thread's effort.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">TurnStartResponse</span>&gt;</dt>
+    <dd><p>The started turn.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_StartLoginAsync_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.StartLoginAsync*" data-overload></a>
+
+  <h3 id="ZYC_Framework_Modules_Codex_Abstractions_ICodexSession_StartLoginAsync_System_Threading_CancellationToken_" data-uid="ZYC.Framework.Modules.Codex.Abstractions.ICodexSession.StartLoginAsync(System.Threading.CancellationToken)">
+    <span dir="auto">StartLoginAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a ChatGPT login. Returning only means the login is pending; its result arrives through
+<a class="xref" href="ZYC.Framework.Modules.Codex.Abstractions.Event.CodexAccountChangedEvent.html">CodexAccountChangedEvent</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Chatgptv2LoginAccountResponse&gt; StartLoginAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels this request without closing the shared session.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Chatgptv2LoginAccountResponse</span>&gt;</dt>
+    <dd><p>The pending login, including its id and the URL to open in a browser.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs/#L9" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
