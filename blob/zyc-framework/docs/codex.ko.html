@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>OpenAI Codex 통합 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="OpenAI Codex 통합 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.ko.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p align="center">
+  <a href="codex.html">English</a> |
+  <a href="codex.ja.html">日本語</a> |
+  <a href="codex.zh-CN.html">简体中文</a> |
+  <a href="codex.zh-TW.html">繁體中文</a> |
+  <a href="codex.ko.html">한국어</a> |
+</p>
+<h1 id="openai-codex-통합">OpenAI Codex 통합</h1>
+<p>ZYC.Framework에서 Codex 스레드는 각각 독립된 WPF 네이티브 탭에 열립니다. 한 작업 영역에 대화를 열어 두고 다른 작업 영역에서 소스 코드나 Aspire 로그를 확인할 수 있습니다.</p>
+<h2 id="로그를-출력한-코드-찾기">로그를 출력한 코드 찾기</h2>
+<ol>
+<li>Windows에 <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a>를 설치합니다. 호스트가 로컬에서 <code>codex app-server</code>를 자동으로 시작합니다.</li>
+<li>제목 표시줄에서 현재 계정을 확인합니다. 로그인하지 않았다면 <strong>Codex → Account → Sign In</strong>을 선택하고 브라우저에서 ChatGPT에 로그인합니다. 도중에 페이지를 닫았다면 계정 버튼 아래의 <strong>Open Browser</strong> 또는 <strong>Copy Link</strong>로 로그인을 계속할 수 있습니다.</li>
+<li><strong>Codex → Home</strong>을 열고 <strong>Open folder…</strong> 버튼으로 프로젝트 폴더를 선택합니다. 아래 예제에서는 로컬 ZYC.Framework 저장소의 루트 폴더를 선택합니다. 전송 전에 모델과 추론 강도를 변경할 수 있습니다.</li>
+<li>아래 질문을 입력하고 <strong>Send</strong>를 선택합니다. 새 스레드가 별도 탭에 열립니다.</li>
+</ol>
+<blockquote>
+<p>Aspire의 Talking Clock 예제에서 <code>Tick</code>과 <code>Tock</code>은 1초마다 바뀌는데, 왜 <code>The time is {time}</code> 로그는 약 2초마다 한 번씩 출력되나요? 로컬 파일의 해당 줄을 가리키는 Markdown 링크를 포함하고, 파일을 수정하지 않고 설명해 주세요.</p>
+</blockquote>
+<p>답변의 파일 링크를 따라 <a href="../src/ZYC.Framework.Modules.Aspire/ExtensionResources/TalkingClockResource.cs#L41-L57"><code>TalkingClockResource.cs</code></a>를 엽니다. 반복문에서 시간을 기록하는 <code>LogInformation</code>은 한 번 호출됩니다. <code>Tick</code>과 <code>Tock</code> 뒤에 각각 <code>Task.Delay</code>가 있어 두 번의 대기가 모두 끝나야 다음 시간이 기록됩니다.</p>
+<p>답변의 상대 경로는 스레드의 작업 디렉터리를 기준으로 해석됩니다. 링크에 <code>#L41</code> 또는 <code>#L41-L57</code>처럼 줄 번호가 포함되어 있으면 텍스트 미리 보기에서 해당 줄을 선택합니다.</p>
+<h2 id="새-스레드-시작-및-기존-대화-이어가기">새 스레드 시작 및 기존 대화 이어가기</h2>
+<ul>
+<li><strong>Working Directories</strong>에는 보관 처리하지 않은 스레드가 폴더별로 표시됩니다. 화살표로 목록을 펼치거나 접을 수 있습니다. 폴더 이름을 선택하면 <strong>Home</strong>에서 해당 폴더를 기준으로 새 스레드를 준비합니다. 스레드 제목을 선택하면 기록을 읽고 대화를 이어갈 수 있습니다.</li>
+<li><strong>Codex → Recent Threads</strong>에서 폴더에 관계없이 최근에 본 스레드를 다시 열 수 있습니다. 다른 작업 영역에 이미 열려 있으면 해당 탭으로 이동합니다.</li>
+<li><strong>Home</strong>은 작업 디렉터리, 초안, 모델, 추론 강도를 기억합니다. <strong>Send</strong> 옆 메뉴에서 전송 키를 <code>Enter</code> 또는 <code>Ctrl+Enter</code>로 설정하면 Home과 스레드 탭에 모두 적용됩니다.</li>
+</ul>
+<h2 id="실행-내역-및-승인-요청-검토">실행 내역 및 승인 요청 검토</h2>
+<p>답변과 명령 출력은 실시간으로 표시됩니다. <strong>Stop</strong>을 선택하면 현재 턴을 중단합니다. 답변이 끝나면 <strong>Worked for …</strong> 항목을 펼쳐 실행한 명령과 출력을 확인할 수 있습니다. 파일 변경 항목을 펼치면 변경 전후의 차이가 표시됩니다.</p>
+<p>입력란 위에 승인 요청이 나타나면 명령, 작업 디렉터리, 네트워크 연결 대상 또는 제안된 파일 변경 내용을 확인합니다. <strong>Accept</strong>는 이번 요청만 허용합니다. <strong>Accept for session</strong>은 현재 세션이 끝날 때까지 비슷한 요청도 허용합니다. <strong>Decline</strong>은 이번 요청을 거부합니다.</p>
+<p>승인 대기 중인 스레드가 어느 작업 영역에도 보이지 않으면 상태 표시줄의 <strong>Codex approvals</strong>에서 <strong>Open thread</strong>를 선택해 해당 스레드로 이동합니다.</p>
+<h3 id="codexconfig">CodexConfig</h3>
+<p>스레드를 시작하거나 재개할 때 호스트는 다음 설정을 전송합니다. 이 값은 <code>config.toml</code>의 해당 설정보다 우선합니다.</p>
+<table>
+<thead>
+<tr>
+<th>프레임워크 설정</th>
+<th>기본값</th>
+<th>해당 CLI 설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CodexConfig.Sandbox</code></td>
+<td><code>workspace-write</code></td>
+<td><code>sandbox_mode</code></td>
+</tr>
+<tr>
+<td><code>CodexConfig.ApprovalPolicy</code></td>
+<td><code>on-request</code></td>
+<td><code>approval_policy</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="계정-및-남은-사용량">계정 및 남은 사용량</h2>
+<p><strong>Codex → Account</strong>에서 <strong>Refresh</strong>를 선택하면 계정 정보를 다시 읽고 <strong>Sign Out</strong>을 선택하면 로그아웃합니다. ChatGPT 계정의 경우 상태 표시줄의 <strong>Codex remaining</strong>에 서버가 반환한 5시간 및 주간 한도별 잔여 비율이 표시됩니다.</p>
+<h2 id="rpc-로그로-문제-진단하기">RPC 로그로 문제 진단하기</h2>
+<p>스레드 오른쪽 위의 JSON 버튼을 누르면 해당 스레드로 필터링된 로그가 열립니다. <strong>Method</strong>에 <code>turn/start</code>를 입력하고 해당 행을 선택해 보낸 메시지와 서버 응답을 비교합니다. 뒤이어 수신한 스트리밍 알림을 보려면 <strong>Method</strong>를 비우고 <strong>Deltas</strong>를 선택합니다.</p>
+<p>로그인이나 연결 문제를 확인하려면 <strong>Codex → RPC Log</strong>에서 <strong>Session</strong>을 선택해 스레드 ID가 없는 메시지를 표시합니다. <strong>Pause</strong>로 화면 갱신을 멈춰도 기록은 계속됩니다. 로그는 메모리에 저장되며 <strong>Clear</strong>를 선택하면 모든 스레드의 기록이 지워집니다.</p>
+<p>호스트가 <code>codex.exe</code>를 찾지 못하거나 초기화 시간이 초과되거나 승인 동작이 예상과 다르면 <a href="troubleshooting.ko.html#codex">문제 해결</a>을 참조하세요.</p>
+<h2 id="다른-모듈에서-codex-사용하기">다른 모듈에서 Codex 사용하기</h2>
+<h3 id="내장-탭-열기">내장 탭 열기</h3>
+<p><code>ZYC.Framework.Modules.Codex.Abstractions</code>를 참조하고 호스트의 <code>ITabManager</code>를 사용해 작업 디렉터리가 선택된 상태로 Home을 엽니다. 사용자가 첫 메시지를 보내면 스레드가 생성됩니다.</p>
+<pre><code class="lang-csharp">using ZYC.Framework.Modules.Codex.Abstractions;
+
+await tabManager.NavigateAsync(
+    CodexModuleConstants.CreateNewThreadUri(@&quot;C:\Projects\MyApp&quot;));
+</code></pre>
+<p>Home은 첫 메시지를 보낸 뒤 <a href="../src/ZYC.Framework.Modules.Codex.Threads.Abstractions/Event/CodexThreadStartedEvent.cs"><code>CodexThreadStartedEvent</code></a>를 게시합니다. <code>IEventAggregator</code>로 이벤트를 구독하면 <code>ThreadId</code>에서 스레드 ID를 얻을 수 있습니다. 다음 두 줄은 각각 스레드와 해당 스레드로 필터링된 RPC 로그를 엽니다.</p>
+<pre><code class="lang-csharp">await tabManager.NavigateAsync(CodexModuleConstants.CreateThreadUri(threadId));
+await tabManager.NavigateAsync(CodexModuleConstants.CreateRpcLogUri(threadId));
+</code></pre>
+<h3 id="사용자-지정-스레드-뷰-만들기">사용자 지정 스레드 뷰 만들기</h3>
+<p><a href="built-in-modules.ko.html">내장 모듈</a>인 <code>Codex.Accounts</code>와 <code>Codex.Threads</code>는 <a href="../src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs"><code>ICodexSession</code></a>을 통해 <code>Codex</code> 모듈의 연결을 공유합니다. 클라이언트는 <a href="https://github.com/ZiYuCai1984/ZYC.Codex.Protocol">ZYC.Codex.Protocol</a>의 C# 형식을 사용해 표준 입출력으로 로컬 <code>codex app-server</code>와 JSON-RPC 메시지를 주고받습니다.</p>
+<p>뷰에 <code>ICodexSession</code>을 주입합니다. 저장된 기록과 실시간 업데이트를 함께 처리하는 구현은 <a href="../src/ZYC.Framework.Modules.Codex.Threads/Conversation/CodexThreadConversation.cs"><code>CodexThreadConversation</code></a>을 참조하세요.</p>
+<ol>
+<li><code>ListThreadsAsync(cancellationToken)</code>이 반환하는 각 결과는 스냅샷입니다. 기록이 많으면 첫 페이지가 먼저 도착합니다. 전체 목록이 도착하면 기존 목록을 교체합니다.</li>
+<li><code>ReadThreadAsync(threadId)</code>를 호출하기 전에 <code>ObserveThread(threadId)</code>를 구독합니다. 읽는 동안 받은 알림은 임시로 보관했다가 기록을 표시한 뒤 순서대로 적용합니다. UI 업데이트는 UI 스레드에서 처리하고 뷰를 닫을 때 구독을 해제합니다.</li>
+<li>저장된 스레드에 메시지를 보내기 전에 <code>ResumeThreadAsync(threadId)</code>로 현재 연결에서 스레드를 재개합니다. <code>SendAsync</code>가 성공하면 서버가 턴을 수락한 것입니다. 호출이 반환되기 전에 알림이 도착할 수 있습니다.</li>
+<li><code>CodexSessionDisconnectedEvent</code>가 발생하면 다음 요청에서 다시 연결합니다. 기존 구독은 유지됩니다. 메시지를 다시 보내기 전에 <code>ResumeThreadAsync</code>를 호출해 스레드를 재개합니다.</li>
+</ol>
+<p><code>ObserveApprovals()</code>는 대기 중인 요청부터 전달한 뒤 새 요청을 전달합니다. 각 요청은 첫 번째 응답만 반영합니다. 스레드 탭이 모두 닫혀 있어도 <code>Codex.Threads</code>는 구독을 유지합니다. 구독자가 없으면 호스트는 새 승인 요청을 거부합니다.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.ko.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

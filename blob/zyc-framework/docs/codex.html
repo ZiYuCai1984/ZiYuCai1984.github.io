@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>OpenAI Codex integration </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="OpenAI Codex integration ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p align="center">
+  <a href="codex.html">English</a> |
+  <a href="codex.ja.html">日本語</a> |
+  <a href="codex.zh-CN.html">简体中文</a> |
+  <a href="codex.zh-TW.html">繁體中文</a> |
+  <a href="codex.ko.html">한국어</a> |
+</p>
+<h1 id="openai-codex-integration">OpenAI Codex integration</h1>
+<p>Each Codex thread opens in a native WPF tab in ZYC.Framework. Keep the conversation in one workspace and the source code or Aspire logs in another.</p>
+<h2 id="trace-a-log-entry-to-its-source">Trace a log entry to its source</h2>
+<ol>
+<li>Install the <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> on Windows. The host starts <code>codex app-server</code> locally for you.</li>
+<li>Check the account in the title bar. If you are signed out, choose <strong>Codex → Account → Sign In</strong> and sign in to ChatGPT in your browser. If you close the sign-in page, use <strong>Open Browser</strong> or <strong>Copy Link</strong> below the account button to return to it.</li>
+<li>Open <strong>Codex → Home</strong>, choose <strong>Open folder…</strong>, and select your project folder. For this example, use the root of a local ZYC.Framework checkout. You can change the model and reasoning effort before sending.</li>
+<li>Enter the following prompt and select <strong>Send</strong>. The new thread opens in its own tab.</li>
+</ol>
+<blockquote>
+<p>In the Aspire Talking Clock example, <code>Tick</code> and <code>Tock</code> alternate every second. Why does <code>The time is {time}</code> appear in the log only about every two seconds? Include a local Markdown link to the relevant lines. Explain the code without editing any files.</p>
+</blockquote>
+<p>Follow the file link in the reply to <a href="../src/ZYC.Framework.Modules.Aspire/ExtensionResources/TalkingClockResource.cs#L41-L57"><code>TalkingClockResource.cs</code></a>. The loop calls <code>LogInformation</code> once to log the time. It then waits after <code>Tick</code> and again after <code>Tock</code>. Both <code>Task.Delay</code> calls finish before the loop logs the next timestamp.</p>
+<p>The thread resolves relative links from its working directory. A fragment such as <code>#L41</code> or <code>#L41-L57</code> selects the corresponding lines in the text preview.</p>
+<h2 id="start-or-continue-a-thread">Start or continue a thread</h2>
+<ul>
+<li><strong>Working Directories</strong> groups unarchived threads by folder. Use the arrow to expand or collapse a folder. Select its name to prepare a new thread in <strong>Home</strong>, or a thread title to read the history and continue the conversation.</li>
+<li><strong>Codex → Recent Threads</strong> reopens recently viewed threads across folders. If the thread is already open in another workspace, the host focuses that tab.</li>
+<li><strong>Home</strong> remembers the working directory, draft, model, and reasoning effort. The menu beside <strong>Send</strong> sets the send shortcut to <code>Enter</code> or <code>Ctrl+Enter</code> for both Home and thread tabs.</li>
+</ul>
+<h2 id="review-activity-and-approvals">Review activity and approvals</h2>
+<p>Replies and command output stream into the thread. Select <strong>Stop</strong> to interrupt the current turn. Once the reply is complete, expand <strong>Worked for …</strong> to inspect commands and their output. Expand a file change to review the diff.</p>
+<p>When an approval request appears above the prompt, check the command, working directory, network destination, or proposed file changes. <strong>Accept</strong> allows this request once. <strong>Accept for session</strong> also allows similar requests for the rest of the session. <strong>Decline</strong> rejects the request.</p>
+<p>If no workspace is showing the waiting thread, select <strong>Open thread</strong> under <strong>Codex approvals</strong> in the status bar to review the request.</p>
+<h3 id="codexconfig">CodexConfig</h3>
+<p>When starting or resuming a thread, the host sends these settings. They take precedence over the corresponding entries in <code>config.toml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Framework setting</th>
+<th>Default</th>
+<th>CLI setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CodexConfig.Sandbox</code></td>
+<td><code>workspace-write</code></td>
+<td><code>sandbox_mode</code></td>
+</tr>
+<tr>
+<td><code>CodexConfig.ApprovalPolicy</code></td>
+<td><code>on-request</code></td>
+<td><code>approval_policy</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="account-and-remaining-usage">Account and remaining usage</h2>
+<p>Under <strong>Codex → Account</strong>, choose <strong>Refresh</strong> to read the account again or <strong>Sign Out</strong> to sign out. For ChatGPT accounts, <strong>Codex remaining</strong> in the status bar shows the percentage left in each five-hour or weekly window the server reports.</p>
+<h2 id="diagnose-a-request-with-the-rpc-log">Diagnose a request with the RPC log</h2>
+<p>Select the JSON button in the upper-right corner of a thread to open its filtered log. Enter <code>turn/start</code> in <strong>Method</strong> and select the matching row to compare the outgoing message with the server response. Clear <strong>Method</strong> and enable <strong>Deltas</strong> to see the streamed notifications that follow.</p>
+<p>For sign-in or connection issues, open <strong>Codex → RPC Log</strong> and select <strong>Session</strong> to show messages with no thread ID. <strong>Pause</strong> freezes the view while recording continues. The log lives in memory. <strong>Clear</strong> removes the recorded messages for all threads.</p>
+<p>See <a href="troubleshooting.html#codex">Troubleshooting</a> if the host cannot find <code>codex.exe</code>, initialization times out, or approvals differ from what you expect.</p>
+<h2 id="use-codex-from-another-module">Use Codex from another module</h2>
+<h3 id="open-the-built-in-tabs">Open the built-in tabs</h3>
+<p>Reference <code>ZYC.Framework.Modules.Codex.Abstractions</code> and use the host's <code>ITabManager</code> to open Home with a working directory selected. The thread starts when the user sends the first message.</p>
+<pre><code class="lang-csharp">using ZYC.Framework.Modules.Codex.Abstractions;
+
+await tabManager.NavigateAsync(
+    CodexModuleConstants.CreateNewThreadUri(@&quot;C:\Projects\MyApp&quot;));
+</code></pre>
+<p>Home publishes <a href="../src/ZYC.Framework.Modules.Codex.Threads.Abstractions/Event/CodexThreadStartedEvent.cs"><code>CodexThreadStartedEvent</code></a> after sending the first message. Subscribe through <code>IEventAggregator</code> to get the event's <code>ThreadId</code>. The following calls open the thread and its filtered RPC log, respectively.</p>
+<pre><code class="lang-csharp">await tabManager.NavigateAsync(CodexModuleConstants.CreateThreadUri(threadId));
+await tabManager.NavigateAsync(CodexModuleConstants.CreateRpcLogUri(threadId));
+</code></pre>
+<h3 id="build-a-custom-thread-view">Build a custom thread view</h3>
+<p>The <a href="built-in-modules.html">built-in modules</a> <code>Codex.Accounts</code> and <code>Codex.Threads</code> share the Codex module's connection through <a href="../src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs"><code>ICodexSession</code></a>. The client uses the C# types from <a href="https://github.com/ZiYuCai1984/ZYC.Codex.Protocol">ZYC.Codex.Protocol</a> to exchange JSON-RPC messages over the standard streams of the local <code>codex app-server</code> process.</p>
+<p>Inject <code>ICodexSession</code> into your view. See <a href="../src/ZYC.Framework.Modules.Codex.Threads/Conversation/CodexThreadConversation.cs"><code>CodexThreadConversation</code></a> for an implementation that combines saved history with live updates.</p>
+<ol>
+<li>Each result from <code>ListThreadsAsync(cancellationToken)</code> is a snapshot. For a long history, the first page arrives early. Replace it with the full list when it arrives.</li>
+<li>Subscribe to <code>ObserveThread(threadId)</code> before calling <code>ReadThreadAsync(threadId)</code>. Buffer notifications during the read and apply them in order after displaying the history. Dispatch UI updates to the UI thread and dispose the subscription when the view closes.</li>
+<li>Before sending to a saved thread, call <code>ResumeThreadAsync(threadId)</code> to load it on the current connection. A successful <code>SendAsync</code> means the server accepted the turn. Notifications can arrive before the call returns.</li>
+<li>After <code>CodexSessionDisconnectedEvent</code>, the next request reconnects. Existing subscriptions survive the reconnect. Call <code>ResumeThreadAsync</code> again before sending.</li>
+</ol>
+<p><code>ObserveApprovals()</code> delivers pending requests first, then new ones. Only the first decision counts. <code>Codex.Threads</code> keeps a subscription active even when no thread tab is open. With no subscribers, the host declines new approval requests.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

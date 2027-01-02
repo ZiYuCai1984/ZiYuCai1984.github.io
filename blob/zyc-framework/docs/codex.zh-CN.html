@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>OpenAI Codex 集成 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="OpenAI Codex 集成 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.zh-CN.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p align="center">
+  <a href="codex.html">English</a> |
+  <a href="codex.ja.html">日本語</a> |
+  <a href="codex.zh-CN.html">简体中文</a> |
+  <a href="codex.zh-TW.html">繁體中文</a> |
+  <a href="codex.ko.html">한국어</a> |
+</p>
+<h1 id="openai-codex-集成">OpenAI Codex 集成</h1>
+<p>在 ZYC.Framework 中，每个 Codex 会话都有独立的 WPF 标签页。可以把会话放在一个工作区，在另一个工作区查看源码或 Aspire 日志。</p>
+<h2 id="从一条日志找到源码">从一条日志找到源码</h2>
+<ol>
+<li>在 Windows 上安装 <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a>。宿主会自动启动本机的 <code>codex app-server</code>。</li>
+<li>在标题栏确认当前账号。若尚未登录，选择 <strong>Codex → Account → Sign In</strong>，在浏览器中登录 ChatGPT。若误关登录页，可从账号按钮下方的弹窗选择 <strong>Open Browser</strong> 或 <strong>Copy Link</strong> 继续登录。</li>
+<li>打开 <strong>Codex → Home</strong>，点击 <strong>Open folder…</strong> 选择项目目录。要试用下面的例子，请选择本地 ZYC.Framework 仓库的根目录。发送前可以调整模型和推理强度。</li>
+<li>输入下面的问题，点击 <strong>Send</strong>。新会话会在独立标签页中打开。</li>
+</ol>
+<blockquote>
+<p>在 Aspire 的 Talking Clock 示例中，<code>Tick</code> 和 <code>Tock</code> 每秒切换一次，为什么 <code>The time is {time}</code> 这条日志大约每两秒才出现一次？请给出指向相关代码行的本地 Markdown 链接，只解释，不修改文件。</p>
+</blockquote>
+<p>点击回答中的文件链接，打开 <a href="../src/ZYC.Framework.Modules.Aspire/ExtensionResources/TalkingClockResource.cs#L41-L57"><code>TalkingClockResource.cs</code></a>。每轮循环只调用一次 <code>LogInformation</code> 记录时间。<code>Tick</code> 和 <code>Tock</code> 之后各有一次 <code>Task.Delay</code>，两次等待结束后才会记录下一个时间。</p>
+<p>回复中的相对路径以会话的工作目录为基准。链接带有 <code>#L41</code> 或 <code>#L41-L57</code> 这样的行号时，文本预览会选中对应的代码行。</p>
+<h2 id="新建或继续会话">新建或继续会话</h2>
+<ul>
+<li><strong>Working Directories</strong> 按目录列出未归档的会话。点击目录旁的箭头展开或折叠列表，点击目录名回到 <strong>Home</strong>，在该目录下准备新会话。点击会话标题则打开历史记录，可以接着提问。</li>
+<li><strong>Codex → Recent Threads</strong> 可跨目录重新打开最近查看的会话。若会话已在另一个工作区打开，会直接切换到原标签页。</li>
+<li><strong>Home</strong> 会保留工作目录、草稿、模型和推理强度。在 <strong>Send</strong> 旁的菜单中选择 <code>Enter</code> 或 <code>Ctrl+Enter</code>，这一设置对 Home 和会话页同时生效。</li>
+</ul>
+<h2 id="查看执行过程与审批请求">查看执行过程与审批请求</h2>
+<p>回答和命令输出会实时显示。点击 <strong>Stop</strong> 可中断当前轮次。回答完成后，展开 <strong>Worked for …</strong> 查看执行过的命令和输出，展开文件变更查看差异。</p>
+<p>需要审批时，请在输入框上方核对命令、工作目录、网络访问目标或拟写入的文件。<strong>Accept</strong> 仅允许本次请求，<strong>Accept for session</strong> 在本次会话期间也允许同类请求，<strong>Decline</strong> 拒绝本次请求。</p>
+<p>如果等待审批的会话在所有工作区中都不可见，可从状态栏的 <strong>Codex approvals</strong> 选择 <strong>Open thread</strong>，回到对应会话处理。</p>
+<h3 id="codexconfig">CodexConfig</h3>
+<p>新建或恢复会话时，宿主会发送以下设置，优先于 <code>config.toml</code> 中的对应值。</p>
+<table>
+<thead>
+<tr>
+<th>框架设置</th>
+<th>默认值</th>
+<th>对应的 CLI 设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CodexConfig.Sandbox</code></td>
+<td><code>workspace-write</code></td>
+<td><code>sandbox_mode</code></td>
+</tr>
+<tr>
+<td><code>CodexConfig.ApprovalPolicy</code></td>
+<td><code>on-request</code></td>
+<td><code>approval_policy</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="账号与剩余额度">账号与剩余额度</h2>
+<p>在 <strong>Codex → Account</strong> 中选择 <strong>Refresh</strong> 重新读取账号，或选择 <strong>Sign Out</strong> 退出登录。使用 ChatGPT 账号时，状态栏的 <strong>Codex remaining</strong> 会根据服务端返回的数据，显示 5 小时和每周额度的剩余百分比。</p>
+<h2 id="用-rpc-日志排查问题">用 RPC 日志排查问题</h2>
+<p>从会话右上角的 JSON 按钮打开该会话的日志。在 <strong>Method</strong> 中输入 <code>turn/start</code>，选择对应记录，核对发出的消息和服务端响应。要查看后续流式通知，清空 <strong>Method</strong> 并勾选 <strong>Deltas</strong>。</p>
+<p>排查登录或连接问题时，打开 <strong>Codex → RPC Log</strong>，选择 <strong>Session</strong> 查看不属于某个会话的消息。<strong>Pause</strong> 只暂停界面更新，后台仍会记录。日志保存在内存中，<strong>Clear</strong> 会清除所有会话的日志。</p>
+<p>找不到 <code>codex.exe</code>、初始化超时或审批策略与预期不符时，参见<a href="troubleshooting.zh-CN.html#codex">故障排查</a>。</p>
+<h2 id="在其他模块中接入-codex">在其他模块中接入 Codex</h2>
+<h3 id="打开内置界面">打开内置界面</h3>
+<p>引用 <code>ZYC.Framework.Modules.Codex.Abstractions</code>，通过宿主的 <code>ITabManager</code> 打开 Home 并选中工作目录。用户发送第一条消息时才会创建会话。</p>
+<pre><code class="lang-csharp">using ZYC.Framework.Modules.Codex.Abstractions;
+
+await tabManager.NavigateAsync(
+    CodexModuleConstants.CreateNewThreadUri(@&quot;C:\Projects\MyApp&quot;));
+</code></pre>
+<p>Home 发出第一条消息后会发布 <a href="../src/ZYC.Framework.Modules.Codex.Threads.Abstractions/Event/CodexThreadStartedEvent.cs"><code>CodexThreadStartedEvent</code></a>。可通过 <code>IEventAggregator</code> 订阅该事件，从 <code>ThreadId</code> 取得会话 ID。以下两行分别打开会话和该会话的 RPC 日志。</p>
+<pre><code class="lang-csharp">await tabManager.NavigateAsync(CodexModuleConstants.CreateThreadUri(threadId));
+await tabManager.NavigateAsync(CodexModuleConstants.CreateRpcLogUri(threadId));
+</code></pre>
+<h3 id="自定义会话视图">自定义会话视图</h3>
+<p><a href="built-in-modules.zh-CN.html">内置模块</a>中的 <code>Codex.Accounts</code> 和 <code>Codex.Threads</code> 通过 <a href="../src/ZYC.Framework.Modules.Codex.Abstractions/ICodexSession.cs"><code>ICodexSession</code></a> 共享 <code>Codex</code> 模块的连接。客户端使用 <a href="https://github.com/ZiYuCai1984/ZYC.Codex.Protocol">ZYC.Codex.Protocol</a> 提供的 C# 类型，通过标准输入输出与本机的 <code>codex app-server</code> 交换 JSON-RPC 消息。</p>
+<p>自定义视图可以注入 <code>ICodexSession</code>，参考 <a href="../src/ZYC.Framework.Modules.Codex.Threads/Conversation/CodexThreadConversation.cs"><code>CodexThreadConversation</code></a> 处理历史记录和实时消息。</p>
+<ol>
+<li><code>ListThreadsAsync(cancellationToken)</code> 每次返回一份快照。历史记录较多时会先返回首页，再返回完整列表，后者应替换前者。</li>
+<li>先订阅 <code>ObserveThread(threadId)</code>，再调用 <code>ReadThreadAsync(threadId)</code>。读取期间暂存收到的通知，显示历史记录后再按顺序处理。更新界面时切回 UI 线程，关闭视图时释放订阅。</li>
+<li>向已有会话发送消息前，先用 <code>ResumeThreadAsync(threadId)</code> 在当前连接上恢复会话。<code>SendAsync</code> 返回只代表服务端已接受请求，首批通知可能更早到达。</li>
+<li>收到 <code>CodexSessionDisconnectedEvent</code> 后，下一次请求会重新连接。原有订阅仍然有效。再次发送前需调用 <code>ResumeThreadAsync</code> 恢复会话。</li>
+</ol>
+<p><code>ObserveApprovals()</code> 先推送待处理的请求，再推送新请求。每个请求只采纳第一次答复。<code>Codex.Threads</code> 在会话页关闭后仍保留审批订阅。没有订阅者时，宿主会拒绝新的审批请求。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ZiYuCai1984/ZYC.Framework/blob/master/docs/codex.zh-CN.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
